@@ -1,0 +1,60 @@
+{{-- filepath: resources/views/welcome.blade.php --}}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noctura Tech - Toko Laptop Terlengkap</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Noctura Tech</a>
+        </div>
+    </nav>
+    <header class="bg-primary text-white text-center py-5">
+        <h1>Selamat Datang di Noctura Tech</h1>
+        <p class="lead">Toko Online Aneka Ragam Laptop Terpercaya</p>
+        <a href="#produk" class="btn btn-light mt-3">Lihat Produk</a>
+    </header>
+    <section id="produk" class="container py-5">
+        <h2 class="mb-4 text-center">Produk Unggulan Kami</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="https://source.unsplash.com/400x300/?laptop,asus" class="card-img-top" alt="Laptop Asus">
+                    <div class="card-body">
+                        <h5 class="card-title">Asus VivoBook 14</h5>
+                        <p class="card-text">Laptop stylish dengan performa tinggi, cocok untuk pelajar dan profesional.</p>
+                        <span class="badge bg-success">Rp7.500.000</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="https://source.unsplash.com/400x300/?laptop,lenovo" class="card-img-top" alt="Laptop Lenovo">
+                    <div class="card-body">
+                        <h5 class="card-title">Lenovo ThinkPad E14</h5>
+                        <p class="card-text">Tangguh untuk bisnis, dengan daya tahan dan keamanan terbaik.</p>
+                        <span class="badge bg-success">Rp9.200.000</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="https://source.unsplash.com/400x300/?laptop,acer" class="card-img-top" alt="Laptop Acer">
+                    <div class="card-body">
+                        <h5 class="card-title">Acer Aspire 5</h5>
+                        <p class="card-text">Pilihan tepat untuk kebutuhan sehari-hari dengan harga terjangkau.</p>
+                        <span class="badge bg-success">Rp6.800.000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="bg-dark text-white text-center py-3">
+        &copy; {{ date('Y') }} Noctura Tech. All rights reserved.
+    </footer>
+</body>
+</html>
