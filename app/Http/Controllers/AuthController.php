@@ -114,10 +114,6 @@ class AuthController extends Controller
         // 2. Invalidate Session: Menghapus semua data sesi user saat ini (bersih-bersih)
         $request->session()->invalidate();
 
-        // 3. Regenerate Token: Membuat ulang CSRF token baru 
-        // (Mencegah form lama dipakai lagi setelah logout)
-        $request->session()->regenerateToken();
-
         // Kembalikan ke halaman login
         return redirect()->route('login')->with('success', 'Berhasil logout!');
     }

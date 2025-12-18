@@ -504,7 +504,7 @@
                             @else
                                 <a href="{{ route('login') }}" class="btn btn-cart w-100" {{ $product->trashed() ? 'style="pointer-events: none; opacity: 0.5;"' : '' }}> Login untuk + Keranjang</a>
                             @endauth
-                            <a href="{{ route('products.show', $product->id) }}" class="btn btn-buy flex-fill" {{ $product->trashed() ? 'style="pointer-events: none; opacity: 0.5;"' : '' }} Beli</a>
+                            <a href="{{ route('products.show', $product->id) }}" class="btn btn-buy flex-fill" {{ $product->trashed() ? 'style="pointer-events: none; opacity: 0.5;"' : '' }}> Beli</a>
                         </div>
                     </div>
                 </div>

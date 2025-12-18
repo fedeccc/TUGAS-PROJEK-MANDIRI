@@ -1,53 +1,60 @@
-    @extends('layouts.app')
+@extends('layouts.app')
 
-    @section('title', 'Transactions - DataTables')
+@section('content')
+<div class="container">
+    <h2>Daftar Transaksi Saya</h2>
 
-    @section('content')
-    <div class="container mt-5">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h1 class="mb-0">Transactions</h1>
-            <div>
-                </a>
-                <a href="{{ route('transactions.export') }}" class="btn btn-success">
-                     Export to Excel
-                </a>
+    @forelse($transactions as $dateHour => $group)
+        <div class="card mb-3">
+            <div class="card-header">
+                <strong>Waktu Checkout: {{ \Carbon\Carbon::createFromFormat('Y-m-d H', $dateHour)->format('d M Y H:i') }}</strong>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm table-bordered">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Barang</th>
+                            <th>Quantity</th>
+                            <th>Total Harga</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @php $no = 1 @endphp
+                        @foreach($group as $trx)
+                        <tr>
+                            <td>{{ $no++ }}</td>
+                            <td>{{ $trx->product->name ?? 'Produk tidak ditemukan' }}</td>
+                            <td>{{ $trx->quantity }}</td>
+                            <td>Rp {{ number_format($trx->total_price, 0, ',', '.') }}</td>
+                            <td>
+                                <span class="badge bg-{{ $trx->status === 'pending' ? 'warning' : ($trx->status === 'cancelled' ? 'danger' : 'success') }}">
+                                    {{ ucfirst($trx->status) }}
+                                </span>
+                            </td>
+                            <td>
+                                @if($trx->status === 'pending')
+                                    <form method="POST" action="{{ route('users.transactions.cancel', $trx->id) }}" style="display:inline;">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Yakin ingin membatalkan pembelian produk ini?')">
+                                            Pembatalan Pembelian
+                                        </button>
+                                    </form>
+                                @else
+                                    <span class="text-muted">-</span>
+                                @endif
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
             </div>
         </div>
-        <table id="transactions-table" class="table table-striped table-bordered">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>User</th>
-                    <th>Product</th>
-                    <th>Quantity</th>
-                    <th>Total Price</th>
-                    <th>Status</th>
-                    <th>Created At</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-        </table>
-    </div>
-
-    @push('scripts')
-    <script>
-    $(document).ready(function() {
-        $('#transactions-table').DataTable({
-            processing: true,
-            serverSide: true,
-            ajax: '{{ route("transactions.index") }}',
-            columns: [
-                { data: 'id', name: 'id' },
-                { data: 'user_name', name: 'user_name' },
-                { data: 'product_name', name: 'product_name' },
-                { data: 'quantity', name: 'quantity' },
-                { data: 'total_price', name: 'total_price' },
-                { data: 'status', name: 'status' },
-                { data: 'created_at', name: 'created_at' },
-                { data: 'action', name: 'action', orderable: false, searchable: false }
-            ]
-        });
-    });
-    </script>
-    @endpush
-    @endsection
+    @empty
+        <p class="text-muted">Tidak ada transaksi.</p>
+    @endforelse
+</div>
+@endsection
